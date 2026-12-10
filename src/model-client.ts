@@ -34,14 +34,15 @@ export type ModelErrorKind =
   | "timeout"; // no reply in time
 
 export class ModelError extends Error {
-  constructor(
-    readonly kind: ModelErrorKind,
-    message: string,
-    /** The HTTP status, when the endpoint answered. */
-    readonly status?: number,
-  ) {
+  readonly kind: ModelErrorKind;
+  /** The HTTP status, when the endpoint answered. */
+  readonly status?: number;
+
+  constructor(kind: ModelErrorKind, message: string, status?: number) {
     super(message);
     this.name = "ModelError";
+    this.kind = kind;
+    this.status = status;
   }
 }
 

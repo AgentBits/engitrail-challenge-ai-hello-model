@@ -7,7 +7,14 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "erasableSyntaxOnly": true
   },
-  "include": ["src", "test", "challenges"]
+  "include": [
+    "src",
+    "test",
+    "challenges"
+  ]
 }
